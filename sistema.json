@@ -1,0 +1,2552 @@
+{
+  "id": "0",
+  "name": "Base de datos - Sistema facturación",
+  "createdAt": "2025-11-23T12:47:30.464Z",
+  "updatedAt": "2025-11-24T18:23:18.116Z",
+  "databaseType": "sql_server",
+  "tables": [
+    {
+      "id": "1",
+      "name": "TipoFactura",
+      "schema": "dbo",
+      "order": 0,
+      "fields": [
+        {
+          "id": "2",
+          "name": "ID",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763916303322,
+          "increment": true
+        },
+        {
+          "id": "3",
+          "name": "Tipo",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916303322,
+          "characterMaximumLength": "50"
+        },
+        {
+          "id": "4",
+          "name": "Estado",
+          "type": {
+            "name": "bit",
+            "id": "bit",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916303322,
+          "default": "1"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "5",
+          "name": "pk_TipoFactura_ID",
+          "fieldIds": [
+            "2"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763986181310
+        }
+      ],
+      "x": 2103.112769299759,
+      "y": 637.0462173774796,
+      "color": "#ff6b8a",
+      "isView": false,
+      "createdAt": 1763916303322,
+      "parentAreaId": "5nhvd598tsfrnyezzjzu8b6y9",
+      "diagramId": "5mvr0gry9kde",
+      "width": 337
+    },
+    {
+      "id": "6",
+      "name": "Categorias",
+      "schema": "dbo",
+      "order": 0,
+      "fields": [
+        {
+          "id": "7",
+          "name": "ID",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763915656874,
+          "increment": true
+        },
+        {
+          "id": "8",
+          "name": "Descripcion",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915656874,
+          "characterMaximumLength": "200"
+        },
+        {
+          "id": "9",
+          "name": "Estado",
+          "type": {
+            "name": "bit",
+            "id": "bit",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915656874,
+          "default": "1"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "10",
+          "name": "pk_Categorias_ID",
+          "fieldIds": [
+            "7"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763986181310
+        }
+      ],
+      "x": 586.6718120401204,
+      "y": 2004.2366367147358,
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1763915656874,
+      "diagramId": "5mvr0gry9kde",
+      "parentAreaId": "rjex6pgjv8pvgmvypu1vjs3ql"
+    },
+    {
+      "id": "11",
+      "name": "SecuenciaRecFac",
+      "x": 2168.8439525237363,
+      "y": 833.4559849893204,
+      "fields": [
+        {
+          "id": "12",
+          "name": "ID",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763916938323
+        },
+        {
+          "id": "13",
+          "name": "ReciboIngresoSec",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763917038709,
+          "characterMaximumLength": "500"
+        },
+        {
+          "id": "14",
+          "name": "FacturaCreditoSec",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763917106259
+        },
+        {
+          "id": "15",
+          "name": "FacturaContadoSec",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763917157285
+        }
+      ],
+      "indexes": [
+        {
+          "id": "16",
+          "name": "pk_SecuenciaRecFac_ID",
+          "fieldIds": [
+            "12"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763986181310
+        }
+      ],
+      "color": "#ff6b8a",
+      "createdAt": 1763916938323,
+      "isView": false,
+      "order": 14,
+      "schema": "dbo",
+      "parentAreaId": "5nhvd598tsfrnyezzjzu8b6y9",
+      "width": 337,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "17",
+      "name": "ParametrosITBIS",
+      "schema": "dbo",
+      "order": 0,
+      "fields": [
+        {
+          "id": "18",
+          "name": "ID",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763915694538,
+          "increment": true
+        },
+        {
+          "id": "19",
+          "name": "Descp",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915694538,
+          "characterMaximumLength": "200"
+        },
+        {
+          "id": "20",
+          "name": "Porct",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915694538,
+          "precision": 10,
+          "scale": 2
+        }
+      ],
+      "indexes": [
+        {
+          "id": "21",
+          "name": "pk_ParametrosITBIS_ID",
+          "fieldIds": [
+            "18"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763986181310
+        }
+      ],
+      "x": 1060.4672555570064,
+      "y": 2004.39490885029,
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1763915694538,
+      "diagramId": "5mvr0gry9kde",
+      "parentAreaId": "rjex6pgjv8pvgmvypu1vjs3ql"
+    },
+    {
+      "id": "22",
+      "name": "Usuarios",
+      "schema": "dbo",
+      "order": 0,
+      "fields": [
+        {
+          "id": "23",
+          "name": "ID",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763914669171,
+          "increment": true
+        },
+        {
+          "id": "24",
+          "name": "Nombre",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914669171,
+          "characterMaximumLength": "200"
+        },
+        {
+          "id": "25",
+          "name": "Correo",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914669171,
+          "characterMaximumLength": "300"
+        },
+        {
+          "id": "26",
+          "name": "Pwd",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914669171,
+          "characterMaximumLength": "500"
+        },
+        {
+          "id": "27",
+          "name": "IdPermisos",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914669171
+        },
+        {
+          "id": "28",
+          "name": "FechaRegistro",
+          "type": {
+            "name": "datetime",
+            "id": "datetime",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914669171,
+          "default": "GETDATE()"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "29",
+          "name": "pk_Usuarios_ID",
+          "fieldIds": [
+            "23"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763986181310
+        }
+      ],
+      "x": -517.2734480107763,
+      "y": 1325.3278566136075,
+      "color": "#7175fa",
+      "isView": false,
+      "createdAt": 1763914669171,
+      "diagramId": "5mvr0gry9kde",
+      "parentAreaId": "xha4xv0wcczebg1fkggzgs0e6"
+    },
+    {
+      "id": "30",
+      "name": "Facturas",
+      "schema": "dbo",
+      "order": 0,
+      "fields": [
+        {
+          "id": "31",
+          "name": "ID",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763916328618,
+          "increment": true
+        },
+        {
+          "id": "32",
+          "name": "Codigo",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763994684474,
+          "characterMaximumLength": "MAX"
+        },
+        {
+          "id": "33",
+          "name": "IdCliente",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916328618
+        },
+        {
+          "id": "34",
+          "name": "IdUsuario",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763992487600
+        },
+        {
+          "id": "35",
+          "name": "Descripcion",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916328618,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "36",
+          "name": "TipoFactura",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916328618,
+          "characterMaximumLength": "50"
+        },
+        {
+          "id": "37",
+          "name": "SubTotal",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763986351314,
+          "precision": 10,
+          "scale": 2
+        },
+        {
+          "id": "38",
+          "name": "TotalDescuento",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763986351314,
+          "precision": 10,
+          "scale": 2
+        },
+        {
+          "id": "39",
+          "name": "TotalITBIS",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763986351314,
+          "precision": 10,
+          "scale": 2
+        },
+        {
+          "id": "40",
+          "name": "TotalFactura",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916328618,
+          "precision": 10,
+          "scale": 2
+        },
+        {
+          "id": "41",
+          "name": "BalancePendiente",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916328618,
+          "precision": 10,
+          "scale": 2
+        },
+        {
+          "id": "42",
+          "name": "FechaRegistro",
+          "type": {
+            "name": "datetime",
+            "id": "datetime",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916328618,
+          "default": "GETDATE()"
+        },
+        {
+          "id": "43",
+          "name": "FechaModuficacion",
+          "type": {
+            "name": "datetime",
+            "id": "datetime",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916328618
+        }
+      ],
+      "indexes": [
+        {
+          "id": "44",
+          "name": "pk_Facturas_ID",
+          "fieldIds": [
+            "31"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763986181310
+        }
+      ],
+      "x": 1598.3131762573337,
+      "y": 1090.6740330752236,
+      "color": "#ff6b8a",
+      "isView": false,
+      "createdAt": 1763916328618,
+      "diagramId": "5mvr0gry9kde",
+      "parentAreaId": "5nhvd598tsfrnyezzjzu8b6y9",
+      "width": 337,
+      "expanded": true
+    },
+    {
+      "id": "45",
+      "name": "Productos",
+      "schema": "dbo",
+      "order": 0,
+      "fields": [
+        {
+          "id": "46",
+          "name": "ID",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763915747836,
+          "increment": true
+        },
+        {
+          "id": "47",
+          "name": "CodigoBarraProducto",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915747836,
+          "characterMaximumLength": "50"
+        },
+        {
+          "id": "48",
+          "name": "Nombre",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915747837,
+          "characterMaximumLength": "100"
+        },
+        {
+          "id": "49",
+          "name": "Descripcion",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915747837,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "50",
+          "name": "PrecioUnitario",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915747837,
+          "precision": 10,
+          "scale": 2
+        },
+        {
+          "id": "51",
+          "name": "CostoUnitario",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915747837,
+          "precision": 10,
+          "scale": 2
+        },
+        {
+          "id": "52",
+          "name": "CantidadEnStok",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915747837
+        },
+        {
+          "id": "53",
+          "name": "Estado",
+          "type": {
+            "name": "bit",
+            "id": "bit",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915747837,
+          "default": "1"
+        },
+        {
+          "id": "54",
+          "name": "FechaRegistro",
+          "type": {
+            "name": "datetime",
+            "id": "datetime",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915747837,
+          "default": "GETDATE()"
+        },
+        {
+          "id": "55",
+          "name": "FechaModificacion",
+          "type": {
+            "name": "datetime",
+            "id": "datetime",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915747837
+        },
+        {
+          "id": "56",
+          "name": "UnidadMedida",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915747837,
+          "characterMaximumLength": "50"
+        },
+        {
+          "id": "57",
+          "name": "Codigo",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915747837,
+          "characterMaximumLength": "500"
+        },
+        {
+          "id": "58",
+          "name": "Descuento",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915747837,
+          "precision": 10,
+          "scale": 2
+        },
+        {
+          "id": "59",
+          "name": "IdCategoria",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915747837
+        },
+        {
+          "id": "60",
+          "name": "IdITBIS",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915850764
+        },
+        {
+          "id": "61",
+          "name": "IdUsuario",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916005244
+        }
+      ],
+      "indexes": [
+        {
+          "id": "62",
+          "name": "pk_Productos_ID",
+          "fieldIds": [
+            "46"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763915853347
+        }
+      ],
+      "x": 473.1855731768946,
+      "y": 2240.5913115360454,
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1763915747837,
+      "diagramId": "5mvr0gry9kde",
+      "parentAreaId": "rjex6pgjv8pvgmvypu1vjs3ql",
+      "width": 450,
+      "expanded": true
+    },
+    {
+      "id": "63",
+      "name": "RecibosIngresos",
+      "schema": "dbo",
+      "order": 0,
+      "fields": [
+        {
+          "id": "64",
+          "name": "ID",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763916506332,
+          "increment": true
+        },
+        {
+          "id": "65",
+          "name": "IdCliente",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916506332
+        },
+        {
+          "id": "66",
+          "name": "NumeroRecibo",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "unique": true,
+          "createdAt": 1763916506332,
+          "characterMaximumLength": "50"
+        },
+        {
+          "id": "67",
+          "name": "FechaPago",
+          "type": {
+            "name": "datetime",
+            "id": "datetime",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916506332
+        },
+        {
+          "id": "68",
+          "name": "MontoRecibido",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916506332,
+          "precision": 18,
+          "scale": 2
+        },
+        {
+          "id": "69",
+          "name": "MetodoPago",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916506332,
+          "characterMaximumLength": "50"
+        },
+        {
+          "id": "70",
+          "name": "ReferenciaPago",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916506332,
+          "characterMaximumLength": "100"
+        },
+        {
+          "id": "71",
+          "name": "Observaciones",
+          "type": {
+            "name": "text",
+            "id": "text",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916506332
+        },
+        {
+          "id": "72",
+          "name": "FechaRegistro",
+          "type": {
+            "name": "datetime",
+            "id": "datetime",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916506332,
+          "default": "GETDATE()"
+        },
+        {
+          "id": "73",
+          "name": "IdFactura",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916654991
+        }
+      ],
+      "indexes": [
+        {
+          "id": "74",
+          "name": "pk_RecibosIngresos_ID",
+          "fieldIds": [
+            "64"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763916657459
+        }
+      ],
+      "x": 1594.2345250816513,
+      "y": 663.4972018839835,
+      "color": "#ff6b8a",
+      "isView": false,
+      "createdAt": 1763916506332,
+      "diagramId": "5mvr0gry9kde",
+      "parentAreaId": "5nhvd598tsfrnyezzjzu8b6y9",
+      "width": 337
+    },
+    {
+      "id": "75",
+      "name": "Clientes",
+      "schema": "dbo",
+      "order": 0,
+      "fields": [
+        {
+          "id": "76",
+          "name": "ID",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763915362809,
+          "increment": true
+        },
+        {
+          "id": "77",
+          "name": "Nombre",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915362809,
+          "characterMaximumLength": "100"
+        },
+        {
+          "id": "78",
+          "name": "TipoDocumento",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915362809,
+          "characterMaximumLength": "20"
+        },
+        {
+          "id": "79",
+          "name": "NumeroDocumento",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915362809,
+          "characterMaximumLength": "20"
+        },
+        {
+          "id": "80",
+          "name": "Telefono",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915362809,
+          "characterMaximumLength": "15"
+        },
+        {
+          "id": "81",
+          "name": "CorreoElectronico",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915362809,
+          "characterMaximumLength": "100"
+        },
+        {
+          "id": "82",
+          "name": "Direccion",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915362809,
+          "characterMaximumLength": "200"
+        },
+        {
+          "id": "83",
+          "name": "Cuidad",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915362810,
+          "characterMaximumLength": "50"
+        },
+        {
+          "id": "84",
+          "name": "Pais",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915362810,
+          "characterMaximumLength": "50"
+        },
+        {
+          "id": "85",
+          "name": "Estado",
+          "type": {
+            "name": "bit",
+            "id": "bit",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915362810,
+          "default": "1"
+        },
+        {
+          "id": "86",
+          "name": "TipoCliente",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915362810,
+          "characterMaximumLength": "50"
+        },
+        {
+          "id": "87",
+          "name": "Zonacliente",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915362810,
+          "characterMaximumLength": "50"
+        },
+        {
+          "id": "88",
+          "name": "LimiteDeCredito",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915362810,
+          "precision": 14,
+          "scale": 2
+        },
+        {
+          "id": "89",
+          "name": "Balance",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915362810,
+          "precision": 14,
+          "scale": 2
+        },
+        {
+          "id": "90",
+          "name": "FechaRegistro",
+          "type": {
+            "name": "datetime",
+            "id": "datetime",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915362810,
+          "default": "GETDATE()"
+        },
+        {
+          "id": "91",
+          "name": "IdUsuario",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915959058
+        }
+      ],
+      "indexes": [
+        {
+          "id": "92",
+          "name": "pk_Clientes_ID",
+          "fieldIds": [
+            "76"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763915946663
+        }
+      ],
+      "x": -52.37130703089605,
+      "y": 415.734855889916,
+      "color": "#b067e9",
+      "isView": false,
+      "createdAt": 1763915362810,
+      "parentAreaId": "aad9vjg93ofrvttlcrv5dbqox",
+      "diagramId": "5mvr0gry9kde",
+      "expanded": true,
+      "width": 337
+    },
+    {
+      "id": "93",
+      "name": "ListaDescuentos",
+      "schema": "dbo",
+      "order": 0,
+      "fields": [
+        {
+          "id": "94",
+          "name": "ID",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763916177078,
+          "increment": true
+        },
+        {
+          "id": "95",
+          "name": "IdProducto",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916177078
+        },
+        {
+          "id": "96",
+          "name": "Porct",
+          "type": {
+            "name": "bit",
+            "id": "bit",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916177078
+        },
+        {
+          "id": "97",
+          "name": "Monto",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916177078,
+          "precision": 10,
+          "scale": 2
+        }
+      ],
+      "indexes": [
+        {
+          "id": "98",
+          "name": "pk_ListaDescuentos_ID",
+          "fieldIds": [
+            "94"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763986181310
+        }
+      ],
+      "x": 168.30875470696475,
+      "y": 1975.531216712865,
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1763916177078,
+      "diagramId": "5mvr0gry9kde",
+      "parentAreaId": "rjex6pgjv8pvgmvypu1vjs3ql"
+    },
+    {
+      "id": "99",
+      "name": "ListaDeProductos",
+      "schema": "dbo",
+      "order": 0,
+      "fields": [
+        {
+          "id": "100",
+          "name": "ID",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763916425449,
+          "increment": true
+        },
+        {
+          "id": "101",
+          "name": "Producto",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916425449,
+          "characterMaximumLength": "200"
+        },
+        {
+          "id": "102",
+          "name": "Cantidad",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916425449,
+          "precision": 10,
+          "scale": 2
+        },
+        {
+          "id": "103",
+          "name": "UnidadMedida",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916425449,
+          "characterMaximumLength": "20"
+        },
+        {
+          "id": "104",
+          "name": "MontoITBIS",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916425449,
+          "precision": 10,
+          "scale": 2
+        },
+        {
+          "id": "105",
+          "name": "Descuento",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916425449,
+          "precision": 10,
+          "scale": 2
+        },
+        {
+          "id": "106",
+          "name": "Total",
+          "type": {
+            "name": "decimal",
+            "id": "decimal",
+            "usageLevel": 2,
+            "fieldAttributes": {
+              "precision": {
+                "max": 38,
+                "min": 1,
+                "default": 18
+              },
+              "scale": {
+                "max": 38,
+                "min": 0,
+                "default": 0
+              }
+            }
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916425449,
+          "precision": 10,
+          "scale": 2
+        },
+        {
+          "id": "107",
+          "name": "IdFactura",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763916425449
+        }
+      ],
+      "indexes": [
+        {
+          "id": "108",
+          "name": "pk_ListaDeProductos_ID",
+          "fieldIds": [
+            "100"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763986181310
+        }
+      ],
+      "x": 2188.133310349923,
+      "y": 1526.6412501087289,
+      "color": "#ff6b8a",
+      "isView": false,
+      "createdAt": 1763916425449,
+      "parentAreaId": "5nhvd598tsfrnyezzjzu8b6y9",
+      "diagramId": "5mvr0gry9kde",
+      "width": 337
+    },
+    {
+      "id": "109",
+      "name": "TipoClientes",
+      "schema": "dbo",
+      "order": 0,
+      "fields": [
+        {
+          "id": "110",
+          "name": "ID",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763914770958,
+          "increment": true
+        },
+        {
+          "id": "111",
+          "name": "Descp",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914770958,
+          "characterMaximumLength": "100"
+        },
+        {
+          "id": "112",
+          "name": "Estado",
+          "type": {
+            "name": "bit",
+            "id": "bit",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914770958,
+          "default": "1"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "113",
+          "name": "pk_TipoClientes_ID",
+          "fieldIds": [
+            "110"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763915526760
+        }
+      ],
+      "x": -51.20360333007801,
+      "y": 40.33896527864293,
+      "color": "#b067e9",
+      "isView": false,
+      "createdAt": 1763914770958,
+      "diagramId": "5mvr0gry9kde",
+      "parentAreaId": "aad9vjg93ofrvttlcrv5dbqox"
+    },
+    {
+      "id": "114",
+      "name": "Permisos",
+      "schema": "dbo",
+      "order": 0,
+      "fields": [
+        {
+          "id": "115",
+          "name": "ID",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763914617749,
+          "increment": true
+        },
+        {
+          "id": "116",
+          "name": "Administrador",
+          "type": {
+            "name": "bit",
+            "id": "bit",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914617749
+        },
+        {
+          "id": "117",
+          "name": "Usuario",
+          "type": {
+            "name": "bit",
+            "id": "bit",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914617749
+        },
+        {
+          "id": "118",
+          "name": "Operador",
+          "type": {
+            "name": "bit",
+            "id": "bit",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914617749
+        }
+      ],
+      "indexes": [
+        {
+          "id": "119",
+          "name": "pk_Permisos_ID",
+          "fieldIds": [
+            "115"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763986181310
+        }
+      ],
+      "x": -517.0006992751312,
+      "y": 1136.3051078779624,
+      "color": "#7175fa",
+      "isView": false,
+      "createdAt": 1763914617749,
+      "diagramId": "5mvr0gry9kde",
+      "parentAreaId": "xha4xv0wcczebg1fkggzgs0e6"
+    },
+    {
+      "id": "120",
+      "name": "TipoZonas",
+      "schema": "dbo",
+      "order": 0,
+      "fields": [
+        {
+          "id": "121",
+          "name": "ID",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763915477152,
+          "increment": true
+        },
+        {
+          "id": "122",
+          "name": "Descp",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915477152,
+          "characterMaximumLength": "100"
+        },
+        {
+          "id": "123",
+          "name": "Estado",
+          "type": {
+            "name": "bit",
+            "id": "bit",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763915477152,
+          "default": "1"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "124",
+          "name": "pk_TipoZonas_ID",
+          "fieldIds": [
+            "121"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763986181310
+        }
+      ],
+      "x": 20.576600474237296,
+      "y": 220.74023203006357,
+      "color": "#b067e9",
+      "isView": false,
+      "createdAt": 1763915477152,
+      "diagramId": "5mvr0gry9kde",
+      "parentAreaId": "aad9vjg93ofrvttlcrv5dbqox"
+    },
+    {
+      "id": "125",
+      "name": "ParametrosNegocio",
+      "schema": "dbo",
+      "order": 0,
+      "fields": [
+        {
+          "id": "126",
+          "name": "Id",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": false,
+          "primaryKey": true,
+          "unique": true,
+          "createdAt": 1763914721110,
+          "increment": true
+        },
+        {
+          "id": "127",
+          "name": "UrlImage",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914721110,
+          "characterMaximumLength": "500"
+        },
+        {
+          "id": "128",
+          "name": "Rnc",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914721110,
+          "characterMaximumLength": "50"
+        },
+        {
+          "id": "129",
+          "name": "NombreEmpresa",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914721110,
+          "characterMaximumLength": "200"
+        },
+        {
+          "id": "130",
+          "name": "TelefonoEmpresa",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914721110,
+          "characterMaximumLength": "50"
+        },
+        {
+          "id": "131",
+          "name": "Pais",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914721110,
+          "characterMaximumLength": "100"
+        },
+        {
+          "id": "132",
+          "name": "Cuidad",
+          "type": {
+            "name": "varchar",
+            "id": "varchar",
+            "fieldAttributes": {
+              "hasCharMaxLength": true,
+              "hasCharMaxLengthOption": true,
+              "maxLength": 8000
+            },
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914721110,
+          "characterMaximumLength": "100"
+        },
+        {
+          "id": "133",
+          "name": "IdUsuario",
+          "type": {
+            "name": "int",
+            "id": "int",
+            "usageLevel": 1
+          },
+          "nullable": true,
+          "primaryKey": false,
+          "unique": false,
+          "createdAt": 1763914721110
+        }
+      ],
+      "indexes": [
+        {
+          "id": "134",
+          "name": "pk_ParametrosNegocio_Id",
+          "fieldIds": [
+            "126"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1763986181310
+        }
+      ],
+      "x": -515.3189454820666,
+      "y": 1577.7141129353818,
+      "color": "#7175fa",
+      "isView": false,
+      "createdAt": 1763914721110,
+      "diagramId": "5mvr0gry9kde",
+      "parentAreaId": "xha4xv0wcczebg1fkggzgs0e6"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "135",
+      "name": "Clientes_IdUsuario_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "75",
+      "targetSchema": "dbo",
+      "targetTableId": "22",
+      "sourceFieldId": "91",
+      "targetFieldId": "23",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1763915990502,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "136",
+      "name": "Facturas_IdCliente_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "30",
+      "targetSchema": "dbo",
+      "targetTableId": "75",
+      "sourceFieldId": "33",
+      "targetFieldId": "76",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1763916692658,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "137",
+      "name": "Facturas_TipoFactura_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "30",
+      "targetSchema": "dbo",
+      "targetTableId": "1",
+      "sourceFieldId": "36",
+      "targetFieldId": "3",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1763994849252,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "138",
+      "name": "ListaDeProductos_IdFactura_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "99",
+      "targetSchema": "dbo",
+      "targetTableId": "30",
+      "sourceFieldId": "107",
+      "targetFieldId": "31",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1763916465579,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "139",
+      "name": "ListaDeProductos_Producto_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "99",
+      "targetSchema": "dbo",
+      "targetTableId": "45",
+      "sourceFieldId": "101",
+      "targetFieldId": "48",
+      "sourceCardinality": "many",
+      "targetCardinality": "many",
+      "createdAt": 1763992566201,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "140",
+      "name": "ListaDescuentos_IdProducto_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "93",
+      "targetSchema": "dbo",
+      "targetTableId": "45",
+      "sourceFieldId": "95",
+      "targetFieldId": "46",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1763916239922,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "141",
+      "name": "ParametrosNegocio_IdUsuario_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "125",
+      "targetSchema": "dbo",
+      "targetTableId": "22",
+      "sourceFieldId": "133",
+      "targetFieldId": "23",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1763914747607,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "142",
+      "name": "Permisos_ID_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "114",
+      "targetSchema": "dbo",
+      "targetTableId": "22",
+      "sourceFieldId": "115",
+      "targetFieldId": "27",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1763914683078,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "143",
+      "name": "Productos_IdCategoria_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "45",
+      "targetSchema": "dbo",
+      "targetTableId": "6",
+      "sourceFieldId": "59",
+      "targetFieldId": "7",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1763915802213,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "144",
+      "name": "Productos_IdITBIS_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "45",
+      "targetSchema": "dbo",
+      "targetTableId": "17",
+      "sourceFieldId": "60",
+      "targetFieldId": "18",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1763915901164,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "145",
+      "name": "Productos_IdUsuario_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "45",
+      "targetSchema": "dbo",
+      "targetTableId": "22",
+      "sourceFieldId": "61",
+      "targetFieldId": "23",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1763916024801,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "146",
+      "name": "RecibosIngresos_IdCliente_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "63",
+      "targetSchema": "dbo",
+      "targetTableId": "75",
+      "sourceFieldId": "65",
+      "targetFieldId": "76",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1763916537827,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "147",
+      "name": "RecibosIngresos_IdFactura_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "63",
+      "targetSchema": "dbo",
+      "targetTableId": "30",
+      "sourceFieldId": "73",
+      "targetFieldId": "31",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1763916679436,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "148",
+      "name": "RecibosIngresos_NumeroRecibo_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "63",
+      "targetSchema": "dbo",
+      "targetTableId": "11",
+      "sourceFieldId": "66",
+      "targetFieldId": "13",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1763917085168,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "149",
+      "name": "TipoClientes_Descp_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "109",
+      "targetSchema": "dbo",
+      "targetTableId": "75",
+      "sourceFieldId": "111",
+      "targetFieldId": "86",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1763994947353,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "150",
+      "name": "TipoZonas_Descp_fk",
+      "sourceSchema": "dbo",
+      "sourceTableId": "120",
+      "targetSchema": "dbo",
+      "targetTableId": "75",
+      "sourceFieldId": "122",
+      "targetFieldId": "87",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1763994941478,
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "151",
+      "name": "Usuarios_ID_Facturas_IdUsuario",
+      "sourceSchema": "dbo",
+      "targetSchema": "dbo",
+      "sourceTableId": "22",
+      "targetTableId": "30",
+      "sourceFieldId": "23",
+      "targetFieldId": "34",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1763992487600,
+      "diagramId": "5mvr0gry9kde"
+    }
+  ],
+  "dependencies": [],
+  "areas": [
+    {
+      "id": "152",
+      "name": "Facturación",
+      "x": 1514.4755651900325,
+      "y": 591.0091319832242,
+      "width": 1081,
+      "height": 1287,
+      "color": "#ff6b8a",
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "153",
+      "name": "Clientes",
+      "x": -116.40215104422319,
+      "y": -6.635928629602038,
+      "width": 480,
+      "height": 1046,
+      "color": "#b067e9",
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "154",
+      "name": "Productos",
+      "x": -26.304619206953532,
+      "y": 1899.2393247982934,
+      "width": 1363,
+      "height": 1009,
+      "color": "#4dee8a",
+      "diagramId": "5mvr0gry9kde"
+    },
+    {
+      "id": "155",
+      "name": "Usuario",
+      "x": -604.7824995070648,
+      "y": 1085.4303763698845,
+      "width": 393,
+      "height": 826,
+      "color": "#7175fa",
+      "diagramId": "5mvr0gry9kde"
+    }
+  ],
+  "customTypes": [],
+  "notes": []
+}
